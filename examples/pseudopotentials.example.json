@@ -1,0 +1,20 @@
+{
+  "Cs": {
+    "filename": "Cs.UPF",
+    "sha256": "REPLACE_WITH_ACTUAL_SHA256",
+    "source": "REPLACE_WITH_LIBRARY_URL_AND_VERSION",
+    "functional": "PBE"
+  },
+  "Pb": {
+    "filename": "Pb.UPF",
+    "sha256": "REPLACE_WITH_ACTUAL_SHA256",
+    "source": "REPLACE_WITH_LIBRARY_URL_AND_VERSION",
+    "functional": "PBE"
+  },
+  "I": {
+    "filename": "I.UPF",
+    "sha256": "REPLACE_WITH_ACTUAL_SHA256",
+    "source": "REPLACE_WITH_LIBRARY_URL_AND_VERSION",
+    "functional": "PBE"
+  }
+}

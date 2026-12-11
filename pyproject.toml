@@ -1,0 +1,12 @@
+[build-system]
+requires=["setuptools>=68"]
+build-backend="setuptools.build_meta"
+[project]
+name="perovskite-dft"
+version="0.1.0"
+requires-python=">=3.10"
+dependencies=["ase>=3.23","numpy>=1.26"]
+[project.optional-dependencies]
+dev=["pytest","ipykernel","nbconvert","matplotlib"]
+[tool.setuptools.packages.find]
+where=["src"]

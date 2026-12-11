@@ -33,7 +33,7 @@ def verify_pseudos(atoms, manifest, directory):
     return mapping
 
 def band_path(atoms,npoints=80):
-    return atoms.cell.bandpath("GXMG RX".replace(" ",""),npoints=npoints).kpts
+    return atoms.cell.bandpath("GXMGRX,MR",npoints=npoints).kpts
 
 def write_pw(atoms,path,pseudos,pseudo_dir,*,calculation="scf",ecutwfc=60,ecutrho=480,kpts=(4,4,4),prefix="cspbi3",outdir="./scratch",nbnd=None,soc=False):
     if calculation not in {"scf","relax","vc-relax","nscf","bands"}:
@@ -61,6 +61,7 @@ def write_pw(atoms,path,pseudos,pseudo_dir,*,calculation="scf",ecutwfc=60,ecutrh
         k=np.asarray(kpts,float)
         if k.ndim!=2 or k.shape[1]!=3: raise ValueError("Explicit fractional band path required")
         kpts=np.column_stack([k,np.ones(len(k))])
+    Path(outdir).mkdir(parents=True,exist_ok=True)
     path=Path(path).resolve()
     path.parent.mkdir(parents=True,exist_ok=True)
     write(path,atoms,format="espresso-in",input_data=data,pseudopotentials=pseudos,kpts=kpts)
@@ -112,3 +113,14 @@ def read_dos(path):
     if a.shape[1]!=3 or not np.isfinite(a).all() or np.any(np.diff(a[:,0])<=0):
         raise ValueError("Expected ordered three-column DOS")
     return a
+
+def read_bands(path):
+    """Read bands.x filband (not .gnu); return QE k-point coordinates and energies in eV."""
+    s=Path(path).read_text()
+    m=re.search(r"nbnd\s*=\s*(\d+)\s*,?\s*nks\s*=\s*(\d+)\s*/",s,re.I)
+    if not m: raise ValueError("Missing bands header")
+    nb,nk=map(int,m.groups())
+    vals=np.array([float(v.replace("D","E")) for v in s[m.end():].split()])
+    if len(vals)!=nk*(nb+3): raise ValueError("Unexpected bands dimensions")
+    a=vals.reshape(nk,nb+3)
+    return a[:,:3],a[:,3:]

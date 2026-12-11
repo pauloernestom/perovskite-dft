@@ -45,3 +45,10 @@ def test_post(tmp_path):
     d=tmp_path/"synthetic.dat"
     np.savetxt(d,[[0,1,0],[1,2,1]])
     assert read_dos(d).shape==(2,3)
+
+def test_synthetic_bands(tmp_path):
+    p=tmp_path/"bands.dat"
+    p.write_text("&plot nbnd=2, nks=2 /\n0 0 0\n-1 2\n0.5 0 0\n-2 3\n")
+    k,e=read_bands(p)
+    assert k.shape==(2,3)
+    np.testing.assert_allclose(e,[[-1,2],[-2,3]])
